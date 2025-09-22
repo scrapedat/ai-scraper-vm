@@ -14,26 +14,25 @@ services:
       - ai-scraper-network
     restart: unless-stopped
 
-  # VM Orchestrator
-  orchestrator:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: ai-scraper-orchestrator
-    ports:
-      - "8000:8000"
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - ./vm-instances:/app/vm-instances
-    environment:
-      - MQTT_BROKER_HOST=mqtt-broker
-      - MQTT_BROKER_PORT=1883
-      - DOCKER_NETWORK=ai-scraper-network
-    depends_on:
-      - mqtt-broker
-    networks:
-      - ai-scraper-network
-    restart: unless-stopped
+   # VM Orchestrator
+   orchestrator:
+     build:
+       context: .
+       dockerfile: Dockerfile
+     container_name: ai-scraper-orchestrator
+     ports:
+       - "8000:8000"
+     volumes:
+       - ./vm-instances:/app/vm-instances
+     environment:
+       - MQTT_BROKER_HOST=mqtt-broker
+       - MQTT_BROKER_PORT=1883
+       - DOCKER_NETWORK=ai-scraper-network
+     depends_on:
+       - mqtt-broker
+     networks:
+       - ai-scraper-network
+     restart: unless-stopped
 
   # Browser VM Template (scaled dynamically)
   browser-vm:
