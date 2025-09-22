@@ -31,3 +31,33 @@ This AI Scraper VM is designed to integrate with:
 - AI Models (intelligent decision-making)
 
 The system provides a solid foundation for building the complete AI scraping ecosystem.
+
+
+---
+
+## Dashboard Project Requirements
+
+- **Repository**: ai-scraper-dashboard (separate from VM)
+- **Purpose**: Human-AI collaborative dashboard for managing, monitoring, and optimizing intelligent web scraping VMs
+- **Core Features**:
+	- Real-time VM management and status monitoring
+	- Website DNA intelligence viewer and editor
+	- Task queue and scraping job manager
+	- Human-AI teamwork interface (AI suggestions, strategy recommendations, collaborative editing)
+	- Natural language interface for user requests
+	- Business scenario support (competitive intelligence, inventory tracking, etc.)
+- **Tech Stack**:
+	- Electron + React + TypeScript (desktop app)
+	- Tailwind CSS + Shadcn/ui (UI styling)
+	- Zustand or Redux Toolkit (state management)
+	- MQTT.js (WebSocket client for real-time communication)
+	- OpenAI API or local LLM (AI features)
+	- Recharts or Chart.js (data visualization)
+	- SQLite (local) + PostgreSQL (cloud, via FrankensteinDB)
+- **Integration Points**:
+	- Connects to RunPod AI Scraper VMs via MQTT
+	- Queries FrankensteinDB for website DNA and scraping history
+	- Sends intelligent scraping requests and receives results in real time
+	- Supports extension and cloud deployment
+
+**See project root and GIT_READY.md for full dashboard structure and deployment sequence.**
