@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # MQTT Broker
+  mqtt-broker:
+    image: eclipse-mosquitto:2.0
+    container_name: ai-scraper-mqtt
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf
+    networks:
+      - ai-scraper-network
+    restart: unless-stopped
+
+  # VM Orchestrator
+  orchestrator:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-scraper-orchestrator
+    ports:
+      - "8000:8000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./vm-instances:/app/vm-instances
+    environment:
+      - MQTT_BROKER_HOST=mqtt-broker
+      - MQTT_BROKER_PORT=1883
+      - DOCKER_NETWORK=ai-scraper-network
+    depends_on:
+      - mqtt-broker
+    networks:
+      - ai-scraper-network
+    restart: unless-stopped
+
+  # Browser VM Template (scaled dynamically)
+  browser-vm:
+    build:
+      context: browser-vm-template
+      dockerfile: Dockerfile
+    image: ai-scraper-browser-vm
+    deploy:
+      replicas: 0  # Managed by orchestrator
+    ports:
+      - "9222-9232:9222"  # Chrome debug ports
+      - "5900-5910:5902"  # VNC ports
+    environment:
+      - DISPLAY=:99
+      - MQTT_BROKER_HOST=mqtt-broker
+      - MQTT_BROKER_PORT=1883
+    volumes:
+      - /dev/shm:/dev/shm
+    networks:
+      - ai-scraper-network
+    restart: unless-stopped
+
+networks:
+  ai-scraper-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+
+volumes:
+  mqtt-data:
+  vm-instances:

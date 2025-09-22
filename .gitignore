@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv
+
+# VSCode
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.pid
+*.log
+dist/
+build/
+
+# Chrome user data
+chrome-profile/
+
+# MQTT
+mosquitto/data/
+mosquitto/log/

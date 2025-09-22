@@ -1,0 +1,11 @@
+{
+  "vm_id": "vm-browser-extension-1",
+  "container_id": "0ad0386ffb46852c3f80f3f7ada4a66ec9a59b76e85434062f511c8ed61e2988",
+  "status": "starting",
+  "created_at": 1758502356.7463608,
+  "mqtt_port": 1885,
+  "chrome_debug_port": 9224,
+  "vnc_port": 5902,
+  "assigned_tasks": [],
+  "performance_metrics": {}
+}

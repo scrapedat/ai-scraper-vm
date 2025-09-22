@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "AI Scraper Extension",
+  "version": "1.0.0",
+  "description": "AI-powered web scraping extension with MQTT communication",
+  
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "background",
+    "tabs",
+    "webNavigation",
+    "webRequest"
+  ],
+  
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "lib/mqtt.min.js",
+        "lib/stealth.js",
+        "content-script.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js", "lib/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Scraper"
+  },
+  
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

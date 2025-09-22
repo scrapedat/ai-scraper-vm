@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>AI Scraper Extension</title>
+    <style>
+        body { 
+            width: 350px; 
+            min-height: 400px; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .header {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .status {
+            padding: 10px 15px;
+            background: rgba(0,0,0,0.1);
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .status-connected { background-color: #4CAF50; }
+        .status-disconnected { background-color: #f44336; }
+        .status-pending { background-color: #ff9800; }
+        
+        .content {
+            padding: 15px;
+        }
+        
+        .vm-info {
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .vm-info h3 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .vm-info p {
+            margin: 4px 0;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+        
+        .btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-1px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .metrics {
+            background: rgba(0,0,0,0.2);
+            border-radius: 6px;
+            padding: 10px;
+            margin-top: 15px;
+        }
+        
+        .metrics h4 {
+            margin: 0 0 8px 0;
+            font-size: 13px;
+        }
+        
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            margin: 4px 0;
+            opacity: 0.8;
+        }
+        
+        .footer {
+            padding: 10px 15px;
+            text-align: center;
+            font-size: 10px;
+            opacity: 0.7;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 AI Scraper</h1>
+    </div>
+    
+    <div class="status">
+        <span>Status: <span id="connection-status">Connecting...</span></span>
+        <span class="status-indicator status-pending" id="status-indicator"></span>
+    </div>
+    
+    <div class="content">
+        <div class="vm-info">
+            <h3>VM Instance</h3>
+            <p><strong>ID:</strong> <span id="vm-id">Loading...</span></p>
+            <p><strong>Page:</strong> <span id="current-page">Unknown</span></p>
+            <p><strong>Framework:</strong> <span id="detected-framework">Detecting...</span></p>
+        </div>
+        
+        <div class="controls">
+            <button class="btn" id="analyze-page">🔍 Analyze Page</button>
+            <button class="btn" id="extract-data">📊 Extract Data</button>
+            <button class="btn" id="test-connection">📡 Test MQTT</button>
+            <button class="btn" id="view-logs">📝 View Logs</button>
+        </div>
+        
+        <div class="metrics">
+            <h4>📈 Metrics</h4>
+            <div class="metric-row">
+                <span>Commands Executed:</span>
+                <span id="commands-count">0</span>
+            </div>
+            <div class="metric-row">
+                <span>Pages Analyzed:</span>
+                <span id="pages-analyzed">0</span>
+            </div>
+            <div class="metric-row">
+                <span>Uptime:</span>
+                <span id="uptime">00:00:00</span>
+            </div>
+            <div class="metric-row">
+                <span>Last Activity:</span>
+                <span id="last-activity">Never</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        AI Scraper Extension v1.0.0
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
