@@ -1,7 +1,7 @@
 # AI Scraper VM - Production Ready
 FROM python:3.11-slim
 
-# Install system dependencies and setup GPG keyrings
+# Install system dependencies, Chrome, and Mosquitto
 RUN apt-get update && apt-get install -y \
     wget \
     curl \
@@ -9,34 +9,32 @@ RUN apt-get update && apt-get install -y \
     xvfb \
     libnss3 \
     libatk-bridge2.0-0 \
-    libgtk-3-0 \
+    libdrm2 \
+    libxkbcommon0 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxrandr2 \
+    libgbm1 \
     libxss1 \
     libasound2 \
-    libgbm1 \
-    libu2f-udev \
+    libgtk-3-0 \
+    libx11-xcb1 \
+    libxcb-dri3-0 \
+    libxcb-shm0 \
+    libxcb1 \
+    libxss1 \
+    libxtst6 \
     fonts-liberation \
-    make \
-    g++ \
+    lsb-release \
     python3-dev \
     gnupg \
     && mkdir -p /etc/apt/keyrings \
-    && rm -rf /var/lib/apt/lists/*
-
-# Install Docker using modern GPG keyring approach
-RUN curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg \
-    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" > /etc/apt/sources.list.d/docker.list \
+    && wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg \
+    && echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list \
     && apt-get update \
-    && apt-get install -y docker-ce docker-ce-cli containerd.io \
+    && apt-get install -y google-chrome-stable \
+    && apt-get install -y mosquitto mosquitto-clients \
     && rm -rf /var/lib/apt/lists/*
-
-# Install Chrome using modern GPG keyring approach
-RUN wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg && \
-    echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" > /etc/apt/sources.list.d/google-chrome.list && \
-    apt-get update && apt-get install -y google-chrome-stable && \
-    rm -rf /var/lib/apt/lists/*
-
-# Install Mosquitto MQTT Broker
-RUN apt-get update && apt-get install -y mosquitto mosquitto-clients && rm -rf /var/lib/apt/lists/*
 
 # Create non-root user
 RUN useradd -m -u 1001 scraper
