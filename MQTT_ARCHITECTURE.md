@@ -60,42 +60,114 @@ dashboard/{user_id}/system/alerts
 
 ### 2. Scraper Topics
 ```
-# Task Management
-scraper/{user_id}/tasks/new
-scraper/{user_id}/tasks/{task_id}/progress
-scraper/{user_id}/tasks/{task_id}/complete
-scraper/{user_id}/tasks/{task_id}/error
+# Task Management (Plan-Execute Pattern)
+scraper/{user_id}/tasks/new                     # New task submission
+scraper/{user_id}/tasks/{task_id}/plan          # Generated task execution plan
+scraper/{user_id}/tasks/{task_id}/step/start    # Start executing plan step
+scraper/{user_id}/tasks/{task_id}/step/result   # Step execution result
+scraper/{user_id}/tasks/{task_id}/complete      # Task completion with results
+scraper/{user_id}/tasks/{task_id}/error         # Task or step failure
 
-# VM Management
-scraper/{user_id}/vms/create
-scraper/{user_id}/vms/{vm_id}/status
-scraper/{user_id}/vms/{vm_id}/metrics
-scraper/{user_id}/vms/{vm_id}/destroy
+# VM Management (AI Integration)
+scraper/{user_id}/vms/create                    # Create new VM instance
+scraper/{user_id}/vms/{vm_id}/status           # VM status updates
+scraper/{user_id}/vms/{vm_id}/metrics          # Performance metrics
+scraper/{user_id}/vms/{vm_id}/ai/health        # AI model health status
+scraper/{user_id}/vms/{vm_id}/destroy          # Destroy VM instance
 
-# Data Flow
-scraper/{user_id}/data/extracted
-scraper/{user_id}/data/processed
-scraper/{user_id}/data/stored
+# Intelligent Data Flow
+scraper/{user_id}/data/extracted                # Raw extracted data
+scraper/{user_id}/data/validated                # AI-validated data
+scraper/{user_id}/data/processed                # AI-processed results
+scraper/{user_id}/data/stored                   # Storage confirmation
 ```
 
 ### 3. Database Topics
 ```
-# Query Operations
-db/{user_id}/queries/new
-db/{user_id}/queries/{query_id}/results
-db/{user_id}/queries/{query_id}/status
+# Intelligent Query Operations
+db/{user_id}/ai/queries/new               # New AI-enhanced query
+db/{user_id}/ai/queries/{query_id}/plan   # Query execution plan
+db/{user_id}/ai/queries/{query_id}/step   # Step execution status
+db/{user_id}/ai/queries/{query_id}/result # Query results with analysis
 
-# Data Operations
-db/{user_id}/data/insert
-db/{user_id}/data/update
-db/{user_id}/data/delete
-db/{user_id}/data/export
+# Data Operations with DNA Learning
+db/{user_id}/data/insert                  # Insert with DNA update
+db/{user_id}/data/update                  # Update with pattern learning
+db/{user_id}/data/delete                  # Delete with cleanup
+db/{user_id}/data/export                  # Export with metadata
 
-# Analytics
-db/{user_id}/analytics/usage
-db/{user_id}/analytics/trends
-db/{user_id}/analytics/reports
+# AI Analytics & Intelligence
+db/{user_id}/ai/dna/update               # Website DNA updates
+db/{user_id}/ai/dna/patterns             # Learned patterns
+db/{user_id}/ai/insights                 # AI-generated insights
+db/{user_id}/ai/metrics                  # AI performance metrics
 ```
+
+## 🧠 **Plan-Execute Pattern Integration**
+
+The system implements an intelligent Plan-Execute loop across all components, enabling more reliable and adaptable operations:
+
+### Plan Phase
+```json
+{
+  "task_id": "task_123",
+  "plan": [
+    {
+      "step_id": 1,
+      "action": "initialize",
+      "description": "Initialize browser and load URL",
+      "params": {
+        "url": "https://example.com",
+        "timeout": 30000
+      },
+      "validation": {
+        "required": ["page_loaded", "initial_html"]
+      }
+    },
+    {
+      "step_id": 2,
+      "action": "extract",
+      "description": "Extract target data",
+      "params": {
+        "selectors": {
+          "title": "h1.product-title",
+          "price": ".price-current"
+        }
+      },
+      "validation": {
+        "required": ["data_extracted", "validation_passed"]
+      }
+    }
+  ]
+}
+```
+
+### Execute Phase
+```json
+{
+  "task_id": "task_123",
+  "step_id": 1,
+  "status": "executing",
+  "progress": {
+    "current_step": 1,
+    "total_steps": 2,
+    "step_progress": 75
+  }
+}
+```
+
+### Inter-Component Communication
+- Dashboard → Scraper: Task request with requirements
+- Scraper: Generates and validates execution plan
+- Dashboard ← Scraper: Step-by-step progress updates
+- DB → Scraper: DNA-based optimization hints
+- Scraper → DB: Execution results and learned patterns
+
+### Error Handling & Recovery
+1. Step Failure Detection: Validation checks at each step
+2. Adaptive Recovery: AI generates alternative strategies
+3. Continuous Learning: Failed approaches update DNA
+4. Human Intervention: Dashboard alerts for critical issues
 
 ## 🖥️ **Local Dashboard Implementation**
 
@@ -410,4 +482,10 @@ topic read system/global/status
 - **User isolation** and **security**
 - **Scalable** from 1 user to thousands
 
-Ready to build that local dashboard with MQTT! 🎯
+
+
+
+VMs publish topics like ai/orchestrator/status or ai/db/file_status. If the AI is about to create a file, it can be nudged to first check the MQTT topic to see if another process has already done it. This is analogous to a team member asking, "Is anyone working on this?" before starting a new task.
+try to think through how AI can best collaborate in a team setting, just like human developers do. implementing MQTT for inter-process communication is a great step in that direction but we need to go further.
+
+when db is ready we need to build that local ui - scraper and browsing etc multipurpose dashboard with MQTT pub sub live streaming for human to see too even if its going really fast it is important to keep everyone in the loop! 🎯  

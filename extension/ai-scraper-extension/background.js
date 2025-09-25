@@ -89,8 +89,47 @@ class AIScraperBackground {
             `ai-scraper/broadcast/commands`,
             `ai-scraper/${this.vmInstanceId}/config`
         ];
-        
+
         console.log('📡 Subscribed to command topics:', topics);
+
+        // In production, set up actual MQTT message handlers
+        // For now, simulate message handling
+        this.setupMQTTMessageHandlers();
+    }
+
+    setupMQTTMessageHandlers() {
+        // Simulate MQTT message handling (in production, this would be done by the MQTT library)
+        console.log('🔧 Setting up MQTT message handlers...');
+
+        // In a real implementation, the MQTT library would call these handlers
+        // For simulation, we'll assume messages come through a different mechanism
+    }
+
+    // Handle AI commands received via MQTT
+    async handleAICommand(message) {
+        try {
+            console.log('🎯 Received AI command:', message);
+
+            const { command, params, operationId, targetTab } = message;
+
+            // Validate command
+            if (!command || !operationId) {
+                console.error('Invalid AI command - missing required fields');
+                return;
+            }
+
+            // Execute the command
+            await this.executeAICommand({
+                operationId,
+                action: command,
+                params: params || {},
+                targetTab: targetTab || null
+            });
+
+        } catch (error) {
+            console.error('Failed to handle AI command:', error);
+            await this.reportError(null, error);
+        }
     }
     
     async handleContentScriptMessage(message, sender, sendResponse) {

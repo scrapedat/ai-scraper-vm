@@ -2,6 +2,18 @@
 Enhanced MQTT Client for AI Scraper VM
 Handles communication between browser extension and AI orchestrator
 """
+
+import time
+import json
+import asyncio
+import logging
+from typing import Dict, Any, Callable, Optional
+try:
+    import paho.mqtt.client as mqtt
+except ImportError:
+    raise ImportError("Please install paho-mqtt with: pip install paho-mqtt")
+
+logger = logging.getLogger(__name__)
 import json
 import logging
 import asyncio
@@ -127,13 +139,13 @@ class ScraperMQTTClient:
                 logger.debug(f"Published to {topic}: {message}")
                 return True
             else:
-                logger.error(f"Failed to publish to {topic}")
+                logger.error(f"Failed to publish to {topic}: {mqtt.error_string(result.rc)}")
                 return False
                 
         except Exception as e:
             logger.error(f"Error publishing message: {e}")
             return False
-    
+            
     def send_scrape_request(self, request_id: str, url: str, config: Dict[str, Any]) -> bool:
         """Send scraping request to browser extension"""
         message = {

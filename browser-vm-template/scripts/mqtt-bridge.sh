@@ -70,7 +70,19 @@ client.on('message', (topic, message) => {
         console.log(`📥 Received message on ${topic}:`, data);
         
         // Forward to Chrome extension via HTTP
-        // The extension will listen for these commands
+        fetch('http://localhost:9222/json/extension', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                topic,
+                data,
+                timestamp: new Date().toISOString()
+            })
+        }).catch(err => {
+            console.error('❌ Failed to forward message to extension:', err);
+        });
         
     } catch (error) {
         console.error('❌ Failed to process message:', error);
@@ -85,11 +97,42 @@ client.on('close', () => {
     console.log('🔌 MQTT Bridge disconnected');
 });
 
-// Keep the bridge running
-process.on('SIGINT', () => {
+// Reconnection handling
+let reconnectAttempts = 0;
+const maxReconnectAttempts = 10;
+
+client.on('reconnect', () => {
+    reconnectAttempts++;
+    console.log(`🔄 Attempting to reconnect (${reconnectAttempts}/${maxReconnectAttempts})...`);
+    
+    if (reconnectAttempts >= maxReconnectAttempts) {
+        console.error('❌ Maximum reconnection attempts reached. Exiting...');
+        process.exit(1);
+    }
+});
+
+// Cleanup handlers
+const cleanup = () => {
     console.log('🛑 Shutting down MQTT Bridge...');
-    client.end();
-    process.exit(0);
+    
+    // Report offline status
+    client.publish('ai-scraper/vm-status', JSON.stringify({
+        vmId: VM_ID,
+        status: 'offline',
+        timestamp: new Date().toISOString()
+    }), { qos: 1 }, () => {
+        client.end(true, () => {
+            console.log('👋 MQTT Bridge shutdown complete');
+            process.exit(0);
+        });
+    });
+};
+
+process.on('SIGINT', cleanup);
+process.on('SIGTERM', cleanup);
+process.on('uncaughtException', (error) => {
+    console.error('❌ Uncaught exception:', error);
+    cleanup();
 });
 
 console.log('🔄 MQTT Bridge running...');
