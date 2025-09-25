@@ -197,6 +197,39 @@ class AIScraperIntegrationTest:
         logger.info("✅ FrankensteinDB integration readiness test completed")
         return True
     
+    async def test_dna_versioning(self):
+        """Test DNA versioning and rollback"""
+        logger.info("🧬 Testing DNA versioning...")
+        
+        # Create test DNA
+        test_domain = "test.com"
+        dna = WebsiteDNA(domain=test_domain)
+        initial_version = dna.version
+        
+        # Simulate successful scrape
+        result = {'success': True, 'structure_changed': False}
+        dna.update_from_result(result)
+        assert dna.version > initial_version  # Should be patch increment
+        
+        # Simulate structure change
+        result['structure_changed'] = True
+        dna.update_from_result(result)
+        assert dna.version.split('.')[1] > initial_version.split('.')[1]  # Minor bump
+        
+        # Test rollback
+        prev_version = dna.version
+        rollback_success = dna.rollback_version(initial_version)
+        assert rollback_success
+        assert dna.version == initial_version
+        
+        # Test snapshot
+        snapshot = dna.get_versioned_snapshot(prev_version)
+        assert snapshot.version == prev_version
+        
+        logger.info("✅ DNA versioning test passed")
+        self.test_results['dna_versioning'] = {'status': 'PASS'}
+        return True
+
     async def run_all_tests(self):
         """Run all integration tests"""
         logger.info("🚀 Starting AI Scraper VM Integration Tests...")
@@ -207,7 +240,8 @@ class AIScraperIntegrationTest:
             self.test_python_imports,
             self.test_configuration_files,
             self.test_mqtt_configuration,
-            self.test_frankenstein_integration_readiness
+            self.test_frankenstein_integration_readiness,
+            self.test_dna_versioning
         ]
         
         all_passed = True

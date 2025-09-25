@@ -1,0 +1,32 @@
+# MQTT Access Control List
+# Defines who can publish/subscribe to which topics
+
+# System-level topics (only system components can publish)
+pattern read $SYS/#
+pattern write $SYS/# admin
+
+# Dashboard topics
+pattern readwrite dashboard/%c/# dashboard
+pattern read dashboard/+/status scraper,db
+pattern read dashboard/+/responses scraper,db
+
+# Scraper topics
+pattern readwrite scraper/%c/# scraper
+pattern read scraper/+/status dashboard,db
+pattern read scraper/+/results db
+pattern read scraper/+/context db
+
+# Database topics
+pattern readwrite db/%c/# db
+pattern read db/+/status dashboard,scraper
+pattern read db/+/queries scraper
+pattern read db/+/insights scraper
+
+# AI workflow topics
+pattern readwrite db/ai/# db
+pattern read db/ai/insights/# scraper
+pattern read db/ai/context/# scraper
+
+# Context updates
+pattern write db/context/+/updates db
+pattern read db/context/+/updates scraper

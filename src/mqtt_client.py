@@ -22,6 +22,16 @@ import paho.mqtt.client as mqtt
 
 logger = logging.getLogger(__name__)
 
+# Topic constants from MQTT_ARCHITECTURE.md for AI pub/sub
+TOPICS = {
+    'scrape_request': 'scraper/request',
+    'scrape_response': 'scraper/response',
+    'dom_structure': 'scraper/dom/structure',
+    'ai_commands': 'scraper/ai/commands',  # From architecture.md example
+    'health_check': 'scraper/health',
+    # ...existing topics...
+}
+
 class ScraperMQTTClient:
     """MQTT client for AI scraper communication"""
     
